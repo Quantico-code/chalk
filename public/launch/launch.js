@@ -2,7 +2,7 @@
   'use strict';
   const RELEASE = Date.parse('2026-12-18T08:00:00Z'); // Dec 18, 2026, 12:00 AM Pacific (PST)
   const LAUNCH_URL = 'https://quantico-code.github.io/chalk/launch/';
-  const PH_URL = ''; // Optional: add a live Product Hunt listing URL to show the support button.
+  const PH_URL = 'https://www.producthunt.com/products/chalk-ef0b7d1a-7951-4e01-b553-12b2efce18c5?launch=chalk-10'; // Product Hunt launch page, scheduled for Dec 18, 2026.
   const $ = (s, root = document) => root.querySelector(s);
   const $$ = (s, root = document) => Array.from(root.querySelectorAll(s));
 

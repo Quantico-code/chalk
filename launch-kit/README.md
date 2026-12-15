@@ -15,7 +15,9 @@ Everything needed for Chalk's Product Hunt launch on **Friday, December 18, 2026
 | Contest page | https://www.producthunt.com/contests/gpt-6-3-astra-challenge |
 | Contest-mode submit link | https://www.producthunt.com/posts/new?contest=gpt-6-3-astra-challenge |
 
-Product Hunt limits checked on December 15, 2026: name 40 characters, tagline 60, description 500, first comment 5,000, up to 3 launch tags, logo/thumbnail 240×240 recommended, gallery 1270×760 recommended. The submit, opt-in, and schedule actions must be done from your signed-in Product Hunt account.
+Status on December 15, 2026: Chalk is scheduled for Friday, December 18, 2026 and opted in to the GPT-6.3 Astra Challenge from the signed-in Product Hunt account. Listing URL: https://www.producthunt.com/products/chalk-ef0b7d1a-7951-4e01-b553-12b2efce18c5?launch=chalk-10
+
+Product Hunt limits checked on December 15, 2026: name 40 characters, tagline 60, description 500, first comment 5,000, up to 3 launch tags, logo/thumbnail 240×240 recommended, gallery 1270×760 recommended.
 
 ## 1. Copy to paste
 
@@ -154,24 +156,15 @@ codex mcp login producthunt
 
 ## 5. Where to find the listing URL, then add the support button
 
-After you schedule the launch:
+Chalk's listing URL:
 
-1. Hover over your avatar in the top-right corner of Product Hunt and click **My products**.
-2. Open the Chalk launch. The launch page opens in the visual editor with a scheduled banner at the top.
-3. Copy the URL from the browser address bar. It is the listing/launch URL.
+`https://www.producthunt.com/products/chalk-ef0b7d1a-7951-4e01-b553-12b2efce18c5?launch=chalk-10`
 
-URL shapes:
+Find it again: hover over your avatar in the top-right corner of Product Hunt, click **My products**, open Chalk, and copy the **View launch page** link on the Pre-Launch dashboard. On launch day, the **Share** button on the live launch page gives the same link. Do not search Product Hunt for "Chalk" to find it; other products already use that name.
 
-- Launch page: `https://www.producthunt.com/products/<product-slug>/launches/<launch-slug>`
-- Product page: `https://www.producthunt.com/products/<product-slug>`
-
-Use the launch page URL for the **Support on Product Hunt** button. It takes visitors straight to the December 18 launch, where they can upvote and comment once it is live. If you can only copy the product page URL, that still works: the new launch appears at the top of the product page when it goes live.
+This URL is set in `PH_URL` at the top of `public/launch/launch.js`. The launch page shows the **Support on Product Hunt** button automatically. It takes visitors straight to the December 18 launch, where they can upvote and comment once it is live.
 
 Scheduled launches are private by default. Only the makers and product team members can see them. If you want anyone with the link to view the page before launch, open the scheduled banner at the top of the launch page, click the lock icon, and select **Public**. No one can upvote before 12:01 AM Pacific on December 18.
-
-On launch day, the **Share** button on the live launch page gives the same public link. Do not search Product Hunt for "Chalk" to find it; other products already use that name. Use the link from **My products** or the Share button.
-
-Send the URL to me, and I will add it to `PH_URL` at the top of `public/launch/launch.js`. The launch page then shows the **Support on Product Hunt** button automatically.
 
 ## 6. Checks before launch day
 
