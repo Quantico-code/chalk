@@ -33,9 +33,10 @@ Choose one provider in Settings:
 
 - Ollama local: `http://localhost:11434/v1`
 - LM Studio local: `http://localhost:1234/v1`
-- BYOK: any OpenAI-compatible endpoint, such as `https://openrouter.ai/api/v1`
+- OpenAI GPT-6.3 Astra: `https://api.openai.com/v1` with model `gpt-6.3-astra`
+- BYOK: any other OpenAI-compatible endpoint, such as `https://openrouter.ai/api/v1`
 
-For BYOK, enter your own API key. It stays in this browser's `localStorage`.
+For OpenAI and BYOK, enter your own API key. It stays in this browser's `localStorage`.
 
 ## Storage
 
@@ -46,4 +47,6 @@ Subjects, sources, cards, and attempts live in IndexedDB. Use Export and Import 
 Every push to `main` builds, tests, and deploys `dist/` to GitHub Pages with the workflow in `.github/workflows/deploy.yml`. The site is served from the `/chalk/` sub-path.
 
 The launch page lives in `public/launch/index.html` and is available at `/chalk/launch/`. It counts down to December 18, 2026 at 12:00 AM Pacific and switches to the live state automatically. To show a Product Hunt listing button once the listing exists, set `PH_URL` near the top of `public/launch/launch.js`.
+
+The Product Hunt launch kit is in `launch-kit/README.md`. Gallery images for the listing are in `launch-kit/gallery/`.
 
