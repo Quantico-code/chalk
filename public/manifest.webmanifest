@@ -1,1 +1,1 @@
-{"name":"Chalk","short_name":"Chalk","start_url":"/","display":"standalone","background_color":"#FAF6EC","theme_color":"#FAF6EC","icons":[{"src":"/chalk.svg","sizes":"any","type":"image/svg+xml"}]}
+{"name":"Chalk","short_name":"Chalk","start_url":"./","scope":"./","display":"standalone","background_color":"#FAF6EC","theme_color":"#FAF6EC","icons":[{"src":"chalk.svg","sizes":"any","type":"image/svg+xml"}]}

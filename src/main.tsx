@@ -9,6 +9,7 @@ import {Study} from './Study'
 import {Settings,defaults} from './Settings'
 import type {Settings as Config,Data,Card} from './types'
 import './style.css'
+const base=import.meta.env.BASE_URL
 const pages=['Home','Library','Study','Progress','Settings'] as const
 type Page=typeof pages[number]
 function stats(data:Data){
@@ -25,7 +26,7 @@ function Home(){
  const {data,settings,start,library}=useApp(),{streak,reviews,topics}=stats(data)
  const count=dueCards(data.cards,Date.now()).length,hour=new Date().getHours(),weak=topics.filter(t=>t.score<4)
  return <><div className="row greeting"><div><h1>Good {hour<12?'morning':hour<18?'afternoon':'evening'} <Sun/></h1><p>{new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})}</p></div><Streak days={streak}/></div>
- <div className="dashboard"><section className="hero"><div className="stack"><b className="eyebrow"><Icon name="Study"/>Today's review</b><h2>{count} {count===1?'card':'cards'} due</h2><p>{count?`Study up to ${Math.min(10,count)} in this session.`:data.cards.length?'You’re all caught up for now.':'Add notes to make your first cards.'}</p><button className="primary start" onClick={()=>data.cards.length?start():library('',!data.subjects.length)}>Start study <Icon name="arrow"/></button></div><img src="/reader.svg" alt=""/></section>
+ <div className="dashboard"><section className="hero"><div className="stack"><b className="eyebrow"><Icon name="Study"/>Today's review</b><h2>{count} {count===1?'card':'cards'} due</h2><p>{count?`Study up to ${Math.min(10,count)} in this session.`:data.cards.length?'You’re all caught up for now.':'Add notes to make your first cards.'}</p><button className="primary start" onClick={()=>data.cards.length?start():library('',!data.subjects.length)}>Start study <Icon name="arrow"/></button></div><img src={`${base}reader.svg`} alt=""/></section>
  <section className="goal"><h2><Icon name="goal" size={23}/>Daily goal</h2><DueRing count={reviews(0)} goal={settings.dailyGoal}/><small>{reviews(0)>=settings.dailyGoal?'Goal reached!':`${settings.dailyGoal-reviews(0)} more to reach your goal`}</small></section></div>
  <div className="dashboard bottom-panels"><section><div className="row"><h2><Icon name="folder" size={23}/>Your subjects</h2><button className="link" onClick={()=>library()}>Library <Icon name="arrow" size={16}/></button></div><Subjects/><button className="add" onClick={()=>library('',true)}><Icon name="plus"/>Add subject</button></section>
  <section><h2><Icon name="bolt" size={22}/>Weak topics</h2>{weak.length?<div className="actions">{weak.map(t=><span className="chip" key={t.topic}>{t.topic} · {+t.score.toFixed(1)}</span>)}</div>:<div className="empty"><svg width="54" height="49" viewBox="0 0 60 54" stroke="#393a2f" strokeWidth="2.3" strokeLinecap="round" fill="none"><path fill="#acd899" d="M30 31Q8 34 6 13q23-1 24 18Zm0-7Q31 3 54 4q-2 22-24 20Z"/><path d="M30 46Q25 24 44 13M16 21q12 5 13 16"/><path fill="#f4d5a6" d="M10 49q17-14 38 0Z"/><path d="M4 49h52"/></svg><p>{topics.length?'No weak topics right now.':'Review cards to see which topics need practice.'}</p></div>}</section></div></>
@@ -46,8 +47,8 @@ function App(){
  function start(id?:string){queue(dueCards(data!.cards,Date.now(),id).slice(0,10));go('Study')}
  async function update(rows:Partial<Data>,replace=false){await save(rows,replace);setData(await load())}
  function configure(s:Config){try{localStorage.setItem('chalk.settings',JSON.stringify(s));setSettings(s)}catch{fail('Could not save settings.')}}
- return <app.Provider value={{settings,data,library,start,update,configure,home:()=>go('Home')}}><header><div className="wrap"><button className="brand" onClick={()=>go('Home')}><img width="39" height="39" src="/chalk.svg" alt=""/>Chalk</button><nav>{pages.map(p=><button key={p} aria-current={page===p?'page':undefined} onClick={()=>p===page&&p!=='Library'?undefined:p==='Library'?library():p==='Study'?start():go(p)}><Icon name={p}/>{p}</button>)}</nav><small className="actions"><Icon name="lock" size={16}/>Stored locally</small></div></header>
+ return <app.Provider value={{settings,data,library,start,update,configure,home:()=>go('Home')}}><header><div className="wrap"><button className="brand" onClick={()=>go('Home')}><img width="39" height="39" src={`${base}chalk.svg`} alt=""/>Chalk</button><nav>{pages.map(p=><button key={p} aria-current={page===p?'page':undefined} onClick={()=>p===page&&p!=='Library'?undefined:p==='Library'?library():p==='Study'?start():go(p)}><Icon name={p}/>{p}</button>)}</nav><small className="actions"><Icon name="lock" size={16}/>Stored locally</small></div></header>
  <main className="wrap stack">{error&&<p role="alert">{error}</p>}{page==='Home'?<Home/>:page==='Library'?<Library key={subject+adding} id={subject} adding={adding}/>:page==='Study'?<Study cards={session}/>:page==='Progress'?<Progress/>:<Settings/>}</main></app.Provider>
 }
 createRoot(document.getElementById('root')!).render(<App/>)
-if(import.meta.env.PROD&&'serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js')
+if(import.meta.env.PROD&&'serviceWorker' in navigator)navigator.serviceWorker.register(`${base}sw.js`,{scope:base}).catch(()=>{})

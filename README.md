@@ -4,6 +4,12 @@ Chalk is an offline-first study app. Add your own notes or PDFs. The AI makes fl
 
 Your sources, cards, answers, and settings stay in this browser. Only the notes used to make cards, or the card and answer used to mark a response, go to the AI endpoint you choose.
 
+## Links
+
+- Live demo: https://quantico-code.github.io/chalk/
+- Launch page: https://quantico-code.github.io/chalk/launch/
+- Repository: https://github.com/Quantico-code/chalk
+
 ## Run locally
 
 ```sh
@@ -11,7 +17,7 @@ npm install
 npm run dev
 ```
 
-Open the local URL shown by Vite.
+Open the local URL shown by Vite. The app is served under `/chalk/`.
 
 ## Commands
 
@@ -34,3 +40,8 @@ For BYOK, enter your own API key. It stays in this browser's `localStorage`.
 ## Storage
 
 Subjects, sources, cards, and attempts live in IndexedDB. Use Export and Import in Settings to back up or restore your study data. A service worker caches the app so it opens offline. Making cards and marking answers still need the AI.
+
+## Deployment
+
+Every push to `main` builds, tests, and deploys `dist/` to GitHub Pages with the workflow in `.github/workflows/deploy.yml`. The site is served from the `/chalk/` sub-path. The launch page lives in `public/launch/index.html` and is available at `/chalk/launch/`.
+
