@@ -43,5 +43,7 @@ Subjects, sources, cards, and attempts live in IndexedDB. Use Export and Import 
 
 ## Deployment
 
-Every push to `main` builds, tests, and deploys `dist/` to GitHub Pages with the workflow in `.github/workflows/deploy.yml`. The site is served from the `/chalk/` sub-path. The launch page lives in `public/launch/index.html` and is available at `/chalk/launch/`.
+Every push to `main` builds, tests, and deploys `dist/` to GitHub Pages with the workflow in `.github/workflows/deploy.yml`. The site is served from the `/chalk/` sub-path.
+
+The launch page lives in `public/launch/index.html` and is available at `/chalk/launch/`. It counts down to December 18, 2026 at 12:00 AM Pacific and switches to the live state automatically. To show a Product Hunt listing button once the listing exists, set `PH_URL` near the top of `public/launch/launch.js`.
 
